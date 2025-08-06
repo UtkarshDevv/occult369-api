@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerology Report</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* 1. Use Consistent and Premium Fonts */
+            margin: 50px; /* This is page margin */
+            color: #333;
+            background-color: #FFF9F2;
+            background-image: url('{{backgroundPath}}');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: top center;
+            padding-bottom: 80px; /* Add padding to clear the fixed footer */
+            /* 6. Fix Background Image Clarity (Optional: Adjust opacity if image is too strong) */
+            /* filter: opacity(0.8); */ /* Example: makes image 80% opaque */
+        }
+        h1 {
+            color: #000080;
+            text-align: center;
+            font-size: 2.5em; /* 2. Larger size for H1 */
+            margin-bottom: 40px; /* 2. Extra margin */
+            margin-top: 20px;
+        }
+        h2 {
+            color: #000080; /* 2. Distinct color */
+            font-size: 1.8em; /* 2. Larger size for H2 */
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px; /* More padding */
+            margin-top: 30px; /* 2. Extra margin */
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #000080; /* 2. Distinct color */
+            font-size: 1.4em; /* 2. Larger size for H3 */
+            margin-top: 25px; /* 2. Extra margin */
+            margin-bottom: 10px;
+        }
+        .user-details {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        .content {
+            /* 4. Content Container */
+            background: rgba(255, 255, 255, 0.9); /* Subtle white overlay */
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.08); /* Soft shadow */
+            margin-bottom: 30px; /* Space below content container */
+        }
+        .content p, .content li { /* 7. Line Height and Spacing */
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        .content ul {
+            list-style-type: disc;
+            margin-left: 25px;
+            padding-left: 0;
+            margin-bottom: 15px; /* Space after list */
+        }
+        .footer {
+            position: fixed;
+            bottom: 30px;
+            left: 50px;
+            right: 50px;
+            font-size: 0.8em;
+            color: #666;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        @page {
+            margin: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Premium Numerology Report</h1>
+
+    <div class="user-details">
+        <p>For: {{fullName}}</p>
+        <p>Date of Birth: {{dob}}</p>
+        <p>Gender: {{gender}}</p>
+    </div>
+
+    <div class="content"> <!-- Wrapper div for main content -->
+        <!-- Gemini Report Content will be injected here -->
+        {{reportContent}}
+    </div>
+
+    <div class="footer">
+        Premium Numerology Report | Copyright © | Yasharth Sonkar | All rights reserved | Page <span class="pageNumber"></span>
+    </div>
+
+    <script>
+        // Simple script to update page numbers if needed (Puppeteer often handles this)
+        // For more complex page numbering, Puppeteer's 'displayHeaderFooter' options are better.
+    </script>
+</body>
+</html>

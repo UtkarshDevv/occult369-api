@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Index</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* 1. Use Consistent and Premium Fonts */
+            margin: 50px;
+            color: #333;
+            background-color: #FFF9F2;
+            padding-bottom: 80px; /* Add padding to clear the fixed footer */
+        }
+        h1 {
+            color: #000080;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            margin-top: 20px;
+        }
+        .index-list {
+            margin-top: 40px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            padding-left: 20px;
+        }
+        .index-item {
+            /* 5. Refine the Index Page */
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc; /* Use dashed for a lighter look */
+            padding: 6px 0; /* More padding */
+            font-size: 12px;
+            margin-bottom: 3px; /* Smaller gap between items */
+        }
+        .index-title {
+            font-weight: bold;
+            color: #000080;
+            flex-grow: 1; /* Allow title to take up space */
+        }
+        .index-page-num {
+            color: #666;
+            font-weight: normal;
+            margin-left: 10px; /* Space between title and page number */
+        }
+        .page-break {
+            page-break-after: always;
+        }
+    </style>
+</head>
+<body>
+    <h1>Table of Contents</h1>
+
+    <div class="index-list">
+        <!-- Index items will be dynamically injected here -->
+        {{indexItems}}
+    </div>
+
+    <div class="page-break"></div>
+</body>
+</html>

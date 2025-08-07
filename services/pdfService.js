@@ -84,8 +84,9 @@ export const generatePdfWithPdfKit = async (reportContent, userDetails, filePath
 
 // Main PDF generation function with fallback
 export const generatePdf = async (reportContent, userDetails, callback) => {
-  const reportsDirPath = 'D:\\office\\utkarsh\\Occult365\\occult369-api\\occult369-api\\services\\pdfReports';
-  const fileName = `numerology_report_${userDetails.fullName.replace(/\s/g, '_')}_${userDetails.dob}.pdf`;
+  const reportsDirPath = path.join(process.cwd(), 'services', 'pdfReports');
+  const safeDob = String(userDetails.dob).replace(/[:.]/g, '_');
+  const fileName = `numerology_report_${userDetails.fullName.replace(/\s/g, '_')}_${safeDob}.pdf`;
   const filePath = path.join(reportsDirPath, fileName);
 
   try {
@@ -122,15 +123,17 @@ export const generatePdf = async (reportContent, userDetails, callback) => {
 
     // 3. Generate the PDF buffer
     const pdfBuffer = await pdf.generatePdf(file, options);
+    console.log(pdfBuffer,"pdfBuffer")
 
     // 4. Ensure directory exists
     const dir = path.dirname(filePath);
+  
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
 
     // 5. Write to file
-    fs.writeFile(filePath, pdfBuffer, (err) => {
+    fs.writeFile(`./services/pdfReports/${fileName}`, pdfBuffer, (err) => {
       if (err) {
         console.error('Error saving PDF:', err);
         return callback(err);

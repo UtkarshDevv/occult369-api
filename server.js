@@ -22,10 +22,8 @@ app.use((req,res,next)=>{
   next();
 })
 
-app.use('/',(req,res,next)=>{
-
+app.get('/',(req,res)=>{
   res.send('Welcome to Occult369!!');
-  next();
 })
 
 app.use('/api/numerology', numerologyRoutes);
